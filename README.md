@@ -8,6 +8,7 @@ limited to the platforms declared in their formula definitions.
 ```sh
 brew install nickfraser/tap/git-credential-gopass
 brew install nickfraser/tap/podman-compose-host
+brew install nickfraser/tap/tex-lint
 brew install nickfraser/tap/tuxedo-hooks
 ```
 
@@ -44,6 +45,26 @@ brew uninstall podman-compose
 brew install nickfraser/tap/podman-compose-host
 ```
 
+### `tex-lint`
+
+Installs [tex-lint][tex-lint] for semantic source wrapping of LaTeX from its
+tagged source archive. The archive URL and SHA-256 checksum are pinned in the
+formula. Runtime dependencies are managed separately.
+
+Provide Perl 5.32 or newer on `PATH` and the Perl-script distribution of
+`latexindent`, including its `LatexIndent/` modules and `defaultSettings.yaml`.
+Its Perl dependencies, including `YAML::Tiny` and `File::HomeDir`, must be
+available to the Perl interpreter running `tex-lint`.
+
+Check your runtime environment after installation:
+
+```sh
+tex-lint --doctor
+```
+
+If the backend is not on `PATH`, select it with
+`--latexindent /path/to/latexindent.pl` or the `LATEXINDENT` environment variable.
+
 ### `tuxedo-hooks`
 
 Installs the [tuxedo-hooks][tuxedo-hooks] keyboard-driven terminal UI and CLI
@@ -62,7 +83,7 @@ Run these checks on Linux x86_64 before publishing formula changes:
 ```sh
 brew tap nickfraser/tap
 brew readall --syntax nickfraser/tap
-for formula in git-credential-gopass podman-compose-host tuxedo-hooks; do
+for formula in git-credential-gopass podman-compose-host tex-lint tuxedo-hooks; do
   brew audit --strict --online --new --formula "nickfraser/tap/$formula"
   brew install --build-from-source "nickfraser/tap/$formula"
   brew test "nickfraser/tap/$formula"
@@ -71,4 +92,5 @@ done
 
 [gopass-helper]: https://github.com/gopasspw/git-credential-gopass
 [podman-compose]: https://github.com/containers/podman-compose
+[tex-lint]: https://github.com/nickfraser/tex-lint
 [tuxedo-hooks]: https://github.com/nickfraser/tuxedo-hooks
