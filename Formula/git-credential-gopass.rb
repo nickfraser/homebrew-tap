@@ -1,8 +1,8 @@
 class GitCredentialGopass < Formula
   desc "Git credential helper backed by gopass"
   homepage "https://github.com/gopasspw/git-credential-gopass"
-  url "https://github.com/gopasspw/git-credential-gopass/releases/download/v1.17.2/git-credential-gopass-1.17.2-linux-amd64.tar.gz"
-  sha256 "d768a63b5eeb5ec3818432031430bb1f9626affd761fb8675c31f79b184135e0"
+  url "https://github.com/gopasspw/git-credential-gopass/releases/download/v1.18.2/git-credential-gopass-1.18.2-linux-amd64.tar.gz"
+  sha256 "ae06b5c42949a98d95571ffe1a9d0deb6e408dee29e811f369ffd6c67012f66e"
   license "MIT"
 
   livecheck do
